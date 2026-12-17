@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Finance Department</title><meta name="theme-color" content="#241349"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Finance Dept">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--p:#3B2170;--d:#241349;--g:#D4AF37;--cr:#FBF6EA;--ln:#E6DDC4;--ok:#1B7A4B;--bad:#B3261E;--mut:#665F7A}
+*{box-sizing:border-box}body{margin:0;background:var(--cr);color:#1E1633;font:15px/1.5 system-ui,sans-serif;padding-bottom:40px}
+h2,h3{font-family:Georgia,serif;margin:0 0 8px}button,input,select{font:inherit}
+.top{background:linear-gradient(135deg,var(--d),var(--p));color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--g)}
+.top img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain}.top div{flex:1;font:700 16px Georgia,serif;line-height:1.2}.top small{display:block;font:12px system-ui;color:#EBDC95}
+main{max-width:900px;margin:auto;padding:12px}
+.card{background:#fff;border:1px solid var(--ln);border-top:3px solid var(--g);border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;background:var(--p);color:#fff;min-height:42px;cursor:pointer}
+.btn.g{background:var(--g);color:var(--d)}.btn.r{background:var(--bad)}.btn.o{background:#fff;color:var(--p);border:1.5px solid var(--p)}.btn.s{padding:4px 10px;min-height:32px;font-size:13px}
+input,select{width:100%;padding:10px;border:1.5px solid #CFC6AE;border-radius:10px;min-height:42px;background:#fff}
+label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles,.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{border:0;border-bottom:4px solid var(--g);border-radius:14px;padding:14px;background:linear-gradient(135deg,var(--d),var(--p));color:#fff;text-align:left;font:600 16px Georgia,serif;min-height:80px;cursor:pointer}.tile small{display:block;font:12px system-ui;color:#EBDC95}
+.kpi{background:#fff;border:1px solid var(--ln);border-left:5px solid var(--g);border-radius:12px;padding:10px}.kpi small{color:var(--mut);display:block}.kpi b{display:block;font:700 16px Georgia,serif}.kpi.neg b{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--ln);text-align:left}td.n,th.n{text-align:right}tr.m td{background:#FAF4E0;font-weight:700}
+.chip{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:#FFF0CC;color:#9A5B00}.chip.ok{background:#DDF3E6;color:var(--ok)}.chip.bad{background:#FBE0DD;color:var(--bad)}
+.rec{border-bottom:1px solid var(--ln);padding:9px 0;display:flex;justify-content:space-between;gap:8px}.mut{color:var(--mut)}
+#t{position:fixed;left:12px;right:12px;bottom:14px;background:var(--d);color:#fff;border-left:5px solid var(--g);padding:12px;border-radius:12px;display:none;z-index:9}
+.login{max-width:400px;margin:24px auto}.login img{width:150px;display:block;margin:0 auto 8px}
+details{border:1px solid var(--ln);border-radius:10px;padding:8px;margin-bottom:8px}summary{font-weight:600;cursor:pointer}
+body{background:radial-gradient(circle at top,#fff 0,var(--cr) 60%)}
+.hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--d),var(--p));color:#fff;border:2px solid var(--g);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(36,19,73,.25)}
+.hero img{width:78px;height:78px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}.hero small{color:#EBDC95}.hero b{display:block;font:700 22px Georgia,serif}
+.tile{transition:transform .15s;box-shadow:0 4px 10px rgba(36,19,73,.2)}.tile:active{transform:scale(.97)}.card{box-shadow:0 2px 10px rgba(36,19,73,.08)}
+#pa{display:none}.pr{font-family:Georgia,serif;color:#000;padding:10px}.pr .ph{display:flex;gap:14px;align-items:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:10px}.pr .ph img{width:72px;height:72px;border-radius:50%}.pr h1{margin:0;font-size:22px}.pr table{font-size:13px;margin-bottom:10px}.sig{display:flex;gap:30px;margin-top:60px}.sig div{flex:1;border-top:1px solid #000;padding-top:4px;font-size:12px;text-align:center}
+@media print{body>*:not(#pa){display:none!important}#pa{display:block}body{background:#fff;padding:0}}
+</style></head><body><div id="app"></div><div id="t"></div><div id="pa"></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbzjA7-DKMDaZ0bnsI4S_VtMTXlpYXqJstYEc8fK2kd5zPDOK7wY9j0jkXXF8wbf310nCw/exec';
+const ON=/^https:\/\/script\.google\.com\//.test(API);
+const $=s=>document.querySelector(s),K='cgc_fin3';
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLES={editor:'Editor',senior:'Senior Pastor',asst:'Assistant Pastor',fsec:'Financial Secretary',treas:'Finance Treasurer'};
+const U=(role,name,user,h,email,wa)=>({id:'u-'+role,role,name,user,h,email,wa});
+const SEED=[U('editor','Lamaranah M. Jalloh','Lamaranah','0812e88c4ffbc824924604a02abf187fa98101be6ea96e711e16c246a045957d','jallohmuhammadl26@gmail.com','+231 880088851'),
+U('senior','Anthony Z. Dixon','Rev. Dixon','fdd791787b64d22386b9e4fe2fa037792bb86d9b2905f245626eda8e7450c4d4','dixanthony@gmail.com','+231 77 700 5952'),
+U('asst','Joseph Freeman','Mr. Freeman','bd62fb8d963d812cd84d484fac247f9b18143469b4359b73c2de3ef2925c0691','josephfreeman333@yahoo.com','+231 77 557 6321'),
+U('fsec','Comfort G. Freeman','Mrs. Freeman','040d4645676f60263590e3ab16aee921bdcda42e1e49816792f1d3ecaf693d0e','','+231 77 052 7316'),
+U('treas','Princess G. Kerkulah','Mrs. Kerkulah','d0b5bdaf83bc2cff421f80b73dd3b5750f7410304a72ad8d52c10847375cf7ec','','+231 88 151 0963')];
+let DB=JSON.parse(localStorage.getItem(K)||'null')||{users:SEED,members:[],tithes:{},offs:[],exps:[],log:[],set:{pw:'6fb60213ef2aa39771d9346275b405f55305516458bc5eeb4c3df5ea6d70c982',mail:''}};
+const lsave=()=>localStorage.setItem(K,JSON.stringify(DB));
+const save=()=>{DB.dirty=1;lsave()};
+let CRED=null,ME=null,S={v:'home',fy:2027,cur:'LRD',q:''};
+const mgr=()=>['editor','senior','asst'].includes(ME.role),apv=()=>['senior','asst'].includes(ME.role);
+const fm=(a,c)=>(c==='USD'?'$':'L$')+(+a||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function sundays(fy){const o=[];for(let d=new Date(fy-1,11,1);d<=new Date(fy,10,30);d.setDate(d.getDate()+1))if(d.getDay()===0)o.push(iso(d));return o}
+function toast(m,b){const t=$('#t');t.textContent=m;t.style.display='block';t.style.borderColor=b?'#FF8A80':'#D4AF37';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',3500)}
+function act(m){DB.log.unshift({t:Date.now(),u:ME?ME.name:'',m});DB.log=DB.log.slice(0,300);save();
+ push({subject:'Finance Dept: '+m,body:m+'\n\nBy: '+ME.name+' ('+ROLES[ME.role]+')\nTime: '+new Date().toLocaleString()})}
+let pq=Promise.resolve();
+const api=async o=>(await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})).json();
+function kick(){ME=null;CRED=null;sessionStorage.clear();render()}
+function push(note){if(!ON||!CRED)return pq;pq=pq.then(async()=>{try{const c={...DB};delete c.dirty;const j=await api({a:'push',...CRED,db:c,note});
+ if(j.ok){DB.dirty=0;lsave();S.st='ok';if(S.ncred){CRED=S.ncred;S.ncred=0;sessionStorage.setItem('cgc_cred',JSON.stringify(CRED))}}
+ else if(j.err==='auth'){toast('Not allowed. Please log in again.',1);kick()}else S.st='off'}catch(e){S.st='off'}});return pq}
+async function pull(){if(!ON||!CRED)return;try{if(DB.dirty)await push();const j=await api({a:'pull',u:CRED.u,h:CRED.h});
+ if(j.ok&&j.db&&!DB.dirty){DB=j.db;lsave();ME=DB.users.find(u=>u.id===CRED.id)||ME;S.st='ok'}else if(j.err==='auth'){toast('Your account changed. Please log in again.',1);kick()}}catch(e){S.st='off'}}
+const run=async fn=>{await pull();fn()};
+function tot(c){const T={tithe:0,off:0,sch:0,exp:0,pend:0};
+ Object.values(DB.tithes).forEach(m=>Object.values(m).forEach(x=>{if(x.c===c)T.tithe+=+x.a}));
+ DB.offs.forEach(o=>{if(o.c===c)T[o.k]+=+o.a});
+ DB.exps.forEach(e=>{if(e.c===c){if(e.s==='Approved')T.exp+=+e.a;if(e.s==='Pending')T.pend+=+e.a}});
+ T.bal=T.tithe+T.off+T.sch-T.exp;return T}
+const kp=(l,f)=>'<div class="kpi"><small>'+l+'</small>'+['LRD','USD'].map(c=>'<b>'+fm(f(tot(c)),c)+'</b>').join('')+'</div>';
+const hdr=()=>'<div class="top"><img src="logo.png" alt=""><div>Christ Gospel Church<small>Spirit of Grace Center · Finance Department</small></div>'+(ME?'<small style="text-align:right">'+esc(ME.name)+'<br>'+ROLES[ME.role]+'<br>'+(ON?(S.st==='off'?'🔴 Offline':'🟢 Online'):'⚠️ Not connected')+'<br><a href="#" data-a="out" style="color:#fff">Log out</a></small>':'')+'</div>';
+const back=t=>'<div class="row" style="margin-bottom:8px"><button class="btn o s" data-a="go" data-v="home">← Home</button><h2>'+t+'</h2></div>';
+const cursel=(n,v)=>'<select name="'+n+'"><option'+(v==='LRD'?' selected':'')+'>LRD</option><option'+(v==='USD'?' selected':'')+'>USD</option></select>';
+
+function render(){let h=hdr();if(!ME){h+='<main style="padding-bottom:0">'+inst()+'</main><form class="card login" data-f="login"><img src="logo.png" alt=""><h2 style="text-align:center">Administrator Login</h2><label>Username</label><input name="u" autocapitalize="off" required><label>Password</label><input name="p" type="password" required><p><button class="btn g" style="width:100%">Log in</button></p></form>'}
+ else h+='<main>'+(V[S.v]||V.home)()+'</main>';$('#app').innerHTML=h}
+const V={};
+V.home=()=>{const pend=DB.exps.filter(e=>e.s==='Pending').length,T=(l,v,d)=>'<button class="tile" data-a="go" data-v="'+v+'">'+l+'<small>'+d+'</small></button>';
+ return inst()+'<div class="hero"><img src="logo.png" alt=""><div><small>Total Balance on Hand</small><b>'+fm(tot('LRD').bal,'LRD')+'</b><b>'+fm(tot('USD').bal,'USD')+'</b></div></div><div class="kp">'+kp('Tithes',t=>t.tithe)+kp('Sunday Offerings',t=>t.off)+kp('Sunday School',t=>t.sch)+kp('Approved Expenses',t=>t.exp)+kp('Pending Expenses',t=>t.pend)+'</div><div class="tiles">'+
+ T('📖 Tithe Book','tithe',DB.members.length+' members')+T('🙏 Sunday Offerings','off','Record offering')+T('🧒 Sunday School Offerings','sch','Record offering')+T('🧾 Expenses','exp',pend?pend+' awaiting approval':'Request & approve')+
+ (mgr()?T('👥 Administrators','users','Accounts & passwords'):'')+T('📊 Reports','rep','Print daily to yearly')+T('⚙️ Settings','set','Edit / delete records')+'</div>'};
+
+/* TITHE */
+V.tithe=()=>{const q=S.q.toLowerCase(),L=DB.members.filter(m=>m.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+ const mt=id=>{const o={LRD:0,USD:0};Object.values(DB.tithes[id]||{}).forEach(x=>o[x.c]+=+x.a);return o};
+ return back('Tithe Book')+'<div class="kp">'+kp('All Members – Total Tithe',t=>t.tithe)+'</div><form class="card" data-f="reg"><h3>Register a Member (opens tithe book)</h3><label>Full Name</label><input name="name" required><div class="g2"><div><label>Date of Birth</label><input name="dob" type="date" required></div><div><label>Contact</label><input name="contact" required></div></div><label>Home Address</label><input name="addr" required><p><button class="btn g">Register & Open Book</button></p></form>'+
+ '<div class="card"><input placeholder="Search member…" value="'+esc(S.q)+'" data-a="q">'+(L.map(m=>{const t=mt(m.id);return '<div class="rec"><div><b>'+esc(m.name)+'</b><br><small class="mut">'+esc(m.contact)+' · '+esc(m.addr)+'</small><br><small>Paid: '+fm(t.LRD,'LRD')+' | '+fm(t.USD,'USD')+'</small></div><button class="btn s" data-a="book" data-id="'+m.id+'">Open Book</button></div>'}).join('')||'<p class="mut">No members yet.</p>')+'</div>'};
+V.book=()=>{const m=DB.members.find(x=>x.id===S.mid);if(!m)return V.tithe();const B=DB.tithes[m.id]||{},all=sundays(S.fy);
+ let h='<div class="row" style="margin-bottom:8px"><button class="btn o s" data-a="go" data-v="tithe">← Members</button><h2>'+esc(m.name)+'</h2><button class="btn s g" data-a="ps">🖨 Print</button></div><div class="card"><small>DOB: '+esc(m.dob)+' · Contact: '+esc(m.contact)+'<br>Address: '+esc(m.addr)+'</small>'+
+ '<div class="g2"><div><label>Year (Dec–Nov)</label><select data-a="fy">'+[2027,2028,2029,2030].map(y=>'<option value="'+y+'"'+(y===S.fy?' selected':'')+'>Dec '+(y-1)+' – Nov '+y+'</option>').join('')+'</select></div><div><label>Currency for new entries</label><select data-a="cur"><option'+(S.cur==='LRD'?' selected':'')+'>LRD</option><option'+(S.cur==='USD'?' selected':'')+'>USD</option></select></div></div></div>';
+ const yt={LRD:0,USD:0};
+ for(let i=0;i<12;i++){const mo=(11+i)%12,yr=mo===11?S.fy-1:S.fy,key=yr+'-'+String(mo+1).padStart(2,'0'),ds=all.filter(d=>d.startsWith(key)),mt={LRD:0,USD:0};
+  h+='<div class="card"><h3>'+MN[mo]+' '+yr+'</h3><table><tr><th>Sunday</th><th>Paid</th><th class="n">Amount</th><th></th></tr>';
+  ds.forEach(d=>{const x=B[d];if(x){mt[x.c]+=+x.a;yt[x.c]+=+x.a}h+='<tr><td>'+d.slice(8)+'</td><td>'+(x?'✅':'')+'</td><td class="n"><input id="a'+d+'" type="number" step="0.01" min="0" style="width:96px;text-align:right" value="'+(x?x.a:'')+'" placeholder="0.00">'+(x?'<small>'+x.c+'</small>':'')+'</td><td><button class="btn s" data-a="pay" data-d="'+d+'">Save</button></td></tr>'});
+  h+='<tr class="m"><td colspan="2">Month total</td><td class="n" colspan="2">'+fm(mt.LRD,'LRD')+' | '+fm(mt.USD,'USD')+'</td></tr></table></div>'}
+ return h+'<div class="kpi"><small>Year total for '+esc(m.name)+'</small><b>'+fm(yt.LRD,'LRD')+'</b><b>'+fm(yt.USD,'USD')+'</b></div>'};
+
+/* OFFERINGS */
+V.off=V.sch=()=>{const k=S.v,nm=k==='off'?'Sunday Offerings':'Sunday School Offerings',L=DB.offs.filter(o=>o.k===k).sort((a,b)=>b.d.localeCompare(a.d));
+ return back(nm)+'<div class="kp">'+kp('Total '+nm,t=>t[k])+'</div><form class="card" data-f="off"><label>Sunday / Date</label><input name="d" type="date" value="'+today()+'" required><div class="g2"><div><label>Amount</label><input name="a" type="number" step="0.01" min="0.01" required></div><div><label>Currency</label>'+cursel('c','LRD')+'</div></div><p><button class="btn g">Save '+nm.replace(/s$/,'')+'</button></p></form><div class="card">'+(L.map(o=>'<div class="rec"><div><b>'+fm(o.a,o.c)+'</b><br><small class="mut">'+o.d+' · by '+esc(o.by)+'</small></div></div>').join('')||'<p class="mut">No records yet.</p>')+'</div>'};
+
+/* EXPENSES */
+V.exp=()=>{const L=[...DB.exps].sort((a,b)=>b.t-a.t),cl={Pending:'',Approved:'ok',Rejected:'bad'};
+ return back('Expenses')+'<form class="card" data-f="exp"><h3>New Expense</h3><div class="g2"><div><label>Amount</label><input name="a" type="number" step="0.01" min="0.01" required></div><div><label>Currency</label>'+cursel('c','LRD')+'</div></div><label>Description</label><input name="desc" required><label>What the money is used for</label><input name="use" required><p><button class="btn g">Save & Send for Approval</button></p></form><div class="card">'+
+ (L.map(e=>'<div class="rec"><div><b>'+fm(e.a,e.c)+'</b> <span class="chip '+cl[e.s]+'">'+e.s+'</span><br>'+esc(e.desc)+'<br><small class="mut">For: '+esc(e.use)+' · '+new Date(e.t).toLocaleDateString()+' · by '+esc(e.by)+(e.ab?' · '+e.s+' by '+esc(e.ab):'')+'</small></div>'+(e.s==='Pending'&&apv()?'<div><button class="btn s" data-a="ap" data-id="'+e.id+'">Approve</button> <button class="btn s r" data-a="rj" data-id="'+e.id+'">Reject</button></div>':(e.s==='Approved'?'<button class="btn s o" data-a="pv" data-id="'+e.id+'">🖨 Voucher</button>':''))+'</div>').join('')||'<p class="mut">No expenses yet.</p>')+'</div>'};
+
+/* ADMINS */
+V.users=()=>{if(!mgr())return V.home();const f=u=>'<label>Full Name</label><input name="name" value="'+esc(u.name)+'" required><div class="g2"><div><label>Username</label><input name="user" value="'+esc(u.user)+'" required></div><div><label>'+(u.id?'New Password (blank = keep)':'Password')+'</label><input name="pw" '+(u.id?'':'required')+'></div></div><div class="g2"><div><label>Email</label><input name="email" type="email" value="'+esc(u.email)+'"></div><div><label>WhatsApp</label><input name="wa" value="'+esc(u.wa)+'"></div></div>';
+ return back('Administrators')+'<div class="card"><button class="btn g" data-a="sh">🔗 Share App Link</button><br><small class="mut">Send the link to an administrator. They open it, log in and install the app on their phone or computer.</small></div>'+DB.users.map(u=>'<details><summary>'+ROLES[u.role]+' — '+esc(u.name)+'</summary><form data-f="eu" data-id="'+u.id+'">'+f(u)+'<p><button class="btn">Save</button> '+(u.id!==ME.id?'<button type="button" class="btn r" data-a="du" data-id="'+u.id+'">Delete</button>':'')+'</p></form></details>').join('')+
+ '<form class="card" data-f="nu"><h3>Create Account</h3><label>Role</label><select name="role">'+Object.keys(ROLES).map(r=>'<option value="'+r+'">'+ROLES[r]+'</option>').join('')+'</select>'+f({})+'<p><button class="btn g">Create Account</button></p></form>'};
+
+/* SETTINGS */
+V.set=()=>{if(!S.un)return back('Settings')+'<form class="card" data-f="unlock"><label>Settings Password</label><input name="p" type="password" required><p><button class="btn g">Unlock</button></p></form>';
+ const del=(t,id)=>'<button class="btn s r" data-a="del" data-t="'+t+'" data-id="'+id+'">Delete</button>';
+ return back('Settings')+
+ '<div class="card"><h3>Members</h3>'+(DB.members.map(m=>'<div class="rec"><span>'+esc(m.name)+'<br><small class="mut">'+esc(m.contact)+'</small></span><span><button class="btn s" data-a="em" data-id="'+m.id+'">Edit</button> '+del('m',m.id)+'</span></div>').join('')||'<p class="mut">None</p>')+'</div>'+
+ '<div class="card"><h3>Offerings (Sunday & Sunday School)</h3>'+(DB.offs.map(o=>'<div class="rec"><span>'+(o.k==='sch'?'S/School':'Offering')+' '+fm(o.a,o.c)+'<br><small class="mut">'+o.d+'</small></span><span><button class="btn s" data-a="eo" data-id="'+o.id+'">Edit</button> '+del('o',o.id)+'</span></div>').join('')||'<p class="mut">None</p>')+'</div>'+
+ '<div class="card"><h3>Expenses</h3>'+(DB.exps.map(e=>'<div class="rec"><span>'+fm(e.a,e.c)+' '+esc(e.desc)+' <span class="chip">'+e.s+'</span></span><span><button class="btn s" data-a="ee" data-id="'+e.id+'">Edit</button> '+del('e',e.id)+'</span></div>').join('')||'<p class="mut">None</p>')+'</div>'+
+ '<div class="card"><h3>Backup</h3><button class="btn" data-a="bk">⬇ Download backup</button><label>Restore from a backup file</label><input type="file" accept=".json,application/json" data-a="rs"></div><form class="card" data-f="spw"><h3>Change Settings Password</h3><input name="p" placeholder="New password" required><p><button class="btn">Change</button></p></form>'+
+ '<div class="card"><h3>Activity Log</h3>'+(DB.log.slice(0,40).map(l=>'<div class="rec"><span>'+esc(l.m)+'<br><small class="mut">'+esc(l.u)+' · '+new Date(l.t).toLocaleString()+'</small></span></div>').join('')||'<p class="mut">Empty</p>')+'</div>'};
+
+/* REPORTS & PRINT */
+function range(p,ref){const d=new Date(ref+'T00:00');let a,b;
+ if(p==='day')a=b=ref;
+ else if(p==='week'){const s=new Date(d);s.setDate(d.getDate()-(d.getDay()+6)%7);const e=new Date(s);e.setDate(s.getDate()+6);a=iso(s);b=iso(e)}
+ else if(p==='month'){a=ref.slice(0,8)+'01';b=iso(new Date(d.getFullYear(),d.getMonth()+1,0))}
+ else{const y=d.getMonth()===11?d.getFullYear()+1:d.getFullYear();a=(y-1)+'-12-01';b=y+'-11-30'}return[a,b]}
+const PT={day:'Daily Report',week:'Weekly Report',month:'Monthly Report',year:'Yearly Report (December – November)'};
+function repH(p,ref){const[a,b]=range(p,ref),R={},ed=x=>iso(new Date(x.t));
+ ['LRD','USD'].forEach(c=>{const o={t:0,o:0,s:0,e:0};Object.values(DB.tithes).forEach(m=>Object.entries(m).forEach(([d,x])=>{if(x.c===c&&d>=a&&d<=b)o.t+=+x.a}));
+  DB.offs.forEach(x=>{if(x.c===c&&x.d>=a&&x.d<=b)o[x.k==='sch'?'s':'o']+=+x.a});DB.exps.forEach(x=>{if(x.c===c&&x.s==='Approved'&&ed(x)>=a&&ed(x)<=b)o.e+=+x.a});R[c]=o});
+ const row=(l,f,k)=>'<tr class="'+(k||'')+'"><td>'+l+'</td>'+['LRD','USD'].map(c=>'<td class="n">'+fm(f(R[c],c),c)+'</td>').join('')+'</tr>';
+ const ex=DB.exps.filter(x=>ed(x)>=a&&ed(x)<=b).sort((x,y)=>x.t-y.t);
+ return '<p><b>Period:</b> '+a+(a===b?'':' to '+b)+'</p><table><tr><th></th><th class="n">LRD</th><th class="n">USD</th></tr>'+row('Tithes',o=>o.t)+row('Sunday Offerings',o=>o.o)+row('Sunday School Offerings',o=>o.s)+row('Total Income',o=>o.t+o.o+o.s,'m')+row('Approved Expenses',o=>o.e)+row('Net for Period',o=>o.t+o.o+o.s-o.e,'m')+row('Balance on Hand (all time)',(o,c)=>tot(c).bal,'m')+'</table><h3>Expenses in this period</h3>'+
+ (ex.length?'<table><tr><th>Date</th><th>Description</th><th>Status</th><th class="n">Amount</th></tr>'+ex.map(x=>'<tr><td>'+ed(x)+'</td><td>'+esc(x.desc)+'</td><td>'+x.s+'</td><td class="n">'+fm(x.a,x.c)+'</td></tr>').join('')+'</table>':'<p class="mut">None</p>')}
+const nm=r=>esc((DB.users.find(u=>u.role===r)||{}).name||'');
+function pr(t,h){$('#pa').innerHTML='<div class="pr"><div class="ph"><img src="logo.png" alt=""><div><h1>Christ Gospel Church</h1><div>Spirit of Grace Center · Bernard Farm Community, Monrovia, Liberia</div><b>Finance Department</b></div></div><h2>'+t+'</h2>'+h+'<div class="sig"><div>Financial Secretary<br>'+nm('fsec')+'</div><div>Finance Treasurer<br>'+nm('treas')+'</div><div>Senior Pastor<br>'+nm('senior')+'</div></div><p style="font-size:11px">Printed '+new Date().toLocaleString()+' by '+esc(ME.name)+'</p></div>';setTimeout(()=>window.print(),200)}
+V.rep=()=>{S.rp=S.rp||'week';S.rd=S.rd||today();return back('Reports')+'<div class="card"><div class="g2"><div><label>Report</label><select data-a="rp">'+Object.keys(PT).map(k=>'<option value="'+k+'"'+(k===S.rp?' selected':'')+'>'+PT[k].split(' (')[0]+'</option>').join('')+'</select></div><div><label>Date in period</label><input type="date" data-a="rd" value="'+S.rd+'"></div></div><p><button class="btn g" data-a="prp">🖨 Print Report</button></p></div><div class="card"><h3>'+PT[S.rp]+'</h3>'+repH(S.rp,S.rd)+'</div><div class="card"><h3>Export to Excel</h3><select data-a="exs">'+[['tithes','All tithe payments'],['members','Members'],['offs','Offerings & Sunday School'],['exps','Expenses']].map(x=>'<option value="'+x[0]+'"'+((S.ex||'tithes')===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><p><button class="btn" data-a="dl">⬇ Download (opens in Excel)</button></p></div>'};
+
+/* INSTALL */
+let DIP=null;
+const stand=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;render()});
+addEventListener('appinstalled',()=>{DIP=null;render()});
+function inst(){if(stand()||S.noi)return'';const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mac=/Macintosh/.test(ua)&&!ios,and=/Android/.test(ua),
+ u=location.href.split('#')[0].replace(/index\.html$/,''),app=/FBAN|FBAV|FB_IAB|Messenger|Instagram|WhatsApp|Line\/|; wv\)/i.test(ua)||(ios&&!/Safari\//.test(ua)),bs='display:block;width:100%;text-align:center;text-decoration:none';let b='',t;
+ if(app&&and){b='<a class="btn g" style="'+bs+'" href="intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end">📲 Open in Chrome to install</a>';t='In Chrome tap <b>Install App</b>. You can also just log in below without installing.'}
+ else if(app&&ios){b='<button class="btn g" style="width:100%" data-a="cp">📋 Copy link, then open it in Safari</button>';t='Apple only allows installing from <b>Safari</b>. Paste the link in Safari, tap <b>Share ⬆ › Add to Home Screen</b>. You can also just log in below.'}
+ else if(DIP){b='<button class="btn g" style="width:100%" data-a="ins">📲 Install App</button>';t='Installs on this device like a normal app.'}
+ else if(ios)t='Tap <b>Share ⬆</b> then <b>Add to Home Screen</b>.';
+ else if(mac)t='Safari: <b>File › Add to Dock</b>. Chrome/Edge: click the install icon ⊕ in the address bar.';
+ else if(and)t='Tap the menu ⋮ then <b>Install app</b>.';
+ else t='Click the install icon ⊕ in the address bar, then <b>Install</b>.';
+ return '<div class="card"><div class="row"><b>📲 Install this app</b><button class="btn s o" data-a="noi">Hide</button></div>'+(b?'<p>'+b+'</p>':'')+'<small class="mut">'+t+'</small></div>'}
+const csv=r=>'\ufeff'+r.map(x=>x.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+function dlf(n,t,ty){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()}
+
+/* ACTIONS */
+const A={
+ noi:()=>{S.noi=1;render()},cp:()=>{const u=location.href.split('#')[0];navigator.clipboard&&navigator.clipboard.writeText(u);toast('Link copied – now open Safari and paste it')},ins:async()=>{if(!DIP)return;DIP.prompt();await DIP.userChoice;DIP=null;render()},exs:e=>{S.ex=e.value},
+ sh:()=>{const u=location.href.split('#')[0].replace(/index\.html$/,'');if(navigator.share)navigator.share({title:'Church Finance App',text:'Tap this link to open the Finance Department app, install it, then log in with your username and password:',url:u}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(u);toast('Link copied – send it to the administrator')}},
+ dl:()=>{const k=S.ex||'tithes',ed=x=>iso(new Date(x.t));let r;
+  if(k==='members')r=[['Full Name','Date of Birth','Contact','Home Address']].concat(DB.members.map(m=>[m.name,m.dob,m.contact,m.addr]));
+  else if(k==='tithes'){r=[['Member','Contact','Sunday','Amount','Currency']];DB.members.forEach(m=>Object.entries(DB.tithes[m.id]||{}).sort().forEach(([d,x])=>r.push([m.name,m.contact,d,x.a,x.c])))}
+  else if(k==='offs')r=[['Type','Date','Amount','Currency','Recorded by']].concat(DB.offs.map(o=>[o.k==='sch'?'Sunday School':'Sunday Offering',o.d,o.a,o.c,o.by]));
+  else r=[['Date','Amount','Currency','Description','Used for','Requested by','Status','Decided by']].concat(DB.exps.map(x=>[ed(x),x.a,x.c,x.desc,x.use,x.by,x.s,x.ab||'']));
+  dlf('finance-'+k+'-'+today()+'.csv',csv(r),'text/csv;charset=utf-8')},
+ rs:e=>{const f=e.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.users)||!Array.isArray(j.members)||!j.set)throw 0;
+  if(!confirm('Replace ALL current data with this backup ('+j.members.length+' members)?'))return;DB=Object.assign({members:[],tithes:{},offs:[],exps:[],log:[]},j);ME=DB.users.find(u=>u.id===ME.id)||ME;act('Restored data from a backup file');toast('Backup restored');render()}catch(x){toast('This is not a valid backup file',1)}};r.readAsText(f)},
+ rp:e=>{S.rp=e.value;render()},rd:e=>{if(e.value){S.rd=e.value;render()}},prp:()=>pr(PT[S.rp],repH(S.rp,S.rd)),
+ ps:()=>{const m=DB.members.find(x=>x.id===S.mid),B=DB.tithes[m.id]||{},ds=sundays(S.fy).filter(d=>B[d]),t={LRD:0,USD:0};ds.forEach(d=>t[B[d].c]+=+B[d].a);
+  pr('Tithe Statement – Dec '+(S.fy-1)+' to Nov '+S.fy,'<p><b>'+esc(m.name)+'</b><br>DOB: '+esc(m.dob)+' · Contact: '+esc(m.contact)+'<br>Address: '+esc(m.addr)+'</p><table><tr><th>Sunday</th><th>Paid</th><th class="n">Amount</th></tr>'+ds.map(d=>'<tr><td>'+d+'</td><td>✔</td><td class="n">'+fm(B[d].a,B[d].c)+'</td></tr>').join('')+'<tr class="m"><td colspan="2">Total</td><td class="n">'+fm(t.LRD,'LRD')+' | '+fm(t.USD,'USD')+'</td></tr></table>')},
+ pv:e=>{const x=DB.exps.find(i=>i.id===e.dataset.id);pr('Expense Voucher','<table><tr><td>Amount</td><td><b>'+fm(x.a,x.c)+'</b></td></tr><tr><td>Date</td><td>'+iso(new Date(x.t))+'</td></tr><tr><td>Description</td><td>'+esc(x.desc)+'</td></tr><tr><td>Used for</td><td>'+esc(x.use)+'</td></tr><tr><td>Requested by</td><td>'+esc(x.by)+'</td></tr><tr><td>Approved by</td><td>'+esc(x.ab)+'</td></tr></table>')},
+ bk:()=>{const c={...DB};delete c.dirty;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,1)],{type:'application/json'}));a.download='finance-backup-'+today()+'.json';a.click()},
+ go:e=>{S.v=e.dataset.v;if(S.v!=='set')S.un=0;render()},out:()=>{ME=null;CRED=null;sessionStorage.clear();render()},
+ q:e=>{S.q=e.value;const p=e.selectionStart;render();const i=$('[data-a=q]');i.focus();i.setSelectionRange(p,p)},
+ book:e=>{S.mid=e.dataset.id;S.v='book';render()},fy:e=>{S.fy=+e.value;render()},cur:e=>{S.cur=e.value},
+ pay:e=>{const d=e.dataset.d,v=parseFloat($('#a'+d).value),m=S.mid;DB.tithes[m]=DB.tithes[m]||{};const n=DB.members.find(x=>x.id===m).name;
+  if(v>0){const old=DB.tithes[m][d];DB.tithes[m][d]={a:v,c:old?old.c:S.cur};act('Tithe recorded: '+n+' '+fm(v,DB.tithes[m][d].c)+' for '+d)}else{delete DB.tithes[m][d];act('Tithe removed: '+n+' '+d)}save();toast(v>0?'✅ Tithe saved':'Removed');render()},
+ ap:e=>{const x=DB.exps.find(i=>i.id===e.dataset.id);if(tot(x.c).bal<x.a&&!confirm('Funds in '+x.c+' are lower than this expense. Approve anyway?'))return;x.s='Approved';x.ab=ME.name;act('Expense APPROVED: '+fm(x.a,x.c)+' – '+x.desc);render()},
+ rj:e=>{const x=DB.exps.find(i=>i.id===e.dataset.id);x.s='Rejected';x.ab=ME.name;act('Expense REJECTED: '+fm(x.a,x.c)+' – '+x.desc);render()},
+ du:e=>{if(!confirm('Delete this administrator?'))return;const u=DB.users.find(x=>x.id===e.dataset.id);DB.users=DB.users.filter(x=>x!==u);act('Deleted administrator '+u.name);render()},
+ del:e=>{if(!confirm('Delete permanently?'))return;const t=e.dataset.t,id=e.dataset.id;
+  if(t==='m'){const m=DB.members.find(x=>x.id===id);DB.members=DB.members.filter(x=>x!==m);delete DB.tithes[id];act('Deleted member '+m.name)}
+  if(t==='o'){DB.offs=DB.offs.filter(x=>x.id!==id);act('Deleted an offering record')}
+  if(t==='e'){DB.exps=DB.exps.filter(x=>x.id!==id);act('Deleted an expense record')}render()},
+ em:e=>{const m=DB.members.find(x=>x.id===e.dataset.id);for(const [k,l] of [['name','Full name'],['dob','Date of birth'],['contact','Contact'],['addr','Home address']]){const v=prompt(l,m[k]);if(v===null)return;m[k]=v.trim()||m[k]}act('Edited member '+m.name);render()},
+ eo:e=>{const o=DB.offs.find(x=>x.id===e.dataset.id),v=prompt('Amount',o.a);if(v===null||!(+v>0))return;o.a=+v;act('Edited offering record to '+fm(o.a,o.c));render()},
+ ee:e=>{const x=DB.exps.find(i=>i.id===e.dataset.id),v=prompt('Amount',x.a);if(v===null||!(+v>0))return;const d=prompt('Description',x.desc);x.a=+v;if(d)x.desc=d;act('Edited expense: '+fm(x.a,x.c)+' '+x.desc);render()}};
+const F={
+ async login(f){const u=f.u.trim(),h=await sha(f.p);let boot=0;
+  if(ON)try{const j=await api({a:'pull',u,h});if(j.ok&&j.db){if(!DB.dirty){DB=j.db;lsave()}}else if(j.err==='auth')return toast('Wrong username or password',1);else if(j.err==='empty')boot=1;else toast('Server problem – using the copy saved on this phone',1)}catch(e){S.st='off';toast('No internet – using the copy saved on this phone',1)}
+  const x=DB.users.find(v=>v.user.toLowerCase()===u.toLowerCase());if(!x||x.h!==h)return toast('Wrong username or password',1);
+  ME=x;CRED={u:x.user,h,id:x.id};sessionStorage.setItem('cgc_cred',JSON.stringify(CRED));S.v='home';if(ON&&S.st!=='off')S.st='ok';if(boot)push();render()},
+ reg(f){const m={id:uid(),name:f.name.trim(),dob:f.dob,contact:f.contact.trim(),addr:f.addr.trim()};DB.members.push(m);DB.tithes[m.id]={};act('Registered member '+m.name+' – tithe book opened');S.mid=m.id;S.v='book';render()},
+ off(f){DB.offs.push({id:uid(),k:S.v,d:f.d,a:+f.a,c:f.c,by:ME.name});act((S.v==='sch'?'Sunday School offering ':'Sunday offering ')+fm(f.a,f.c)+' recorded for '+f.d);toast('Saved ✅');render()},
+ exp(f){DB.exps.push({id:uid(),t:Date.now(),a:+f.a,c:f.c,desc:f.desc,use:f.use,by:ME.name,s:'Pending'});act('Expense registered, waiting for Pastor approval: '+fm(f.a,f.c)+' – '+f.desc+' (for '+f.use+')');toast('Expense registered – waiting for Pastor approval');render()},
+ async eu(f,id){const u=DB.users.find(x=>x.id===id);if(DB.users.some(x=>x!==u&&x.user.toLowerCase()===f.user.trim().toLowerCase()))return toast('Username already used',1);
+  Object.assign(u,{name:f.name.trim(),user:f.user.trim(),email:f.email.trim(),wa:f.wa.trim()});if(f.pw)u.h=await sha(f.pw);if(u.id===ME.id)S.ncred={u:u.user,h:u.h,id:u.id};act('Updated account of '+u.name+(f.pw?' (password changed)':''));toast('Saved');render()},
+ async nu(f){if(DB.users.some(x=>x.user.toLowerCase()===f.user.trim().toLowerCase()))return toast('Username already used',1);DB.users.push({id:uid(),role:f.role,name:f.name.trim(),user:f.user.trim(),h:await sha(f.pw),email:f.email.trim(),wa:f.wa.trim()});act('Created '+ROLES[f.role]+' account for '+f.name);toast('Account created');render()},
+ async unlock(f){if(await sha(f.p)!==DB.set.pw)return toast('Wrong settings password',1);S.un=1;render()},
+ async spw(f){DB.set.pw=await sha(f.p);act('Settings password changed');toast('Changed');render()}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;e.preventDefault();if(!A[t.dataset.a])return;['out','ins','noi','cp'].includes(t.dataset.a)?A[t.dataset.a]():run(()=>A[t.dataset.a](t))});
+document.addEventListener('change',e=>{if((e.target.tagName==='SELECT'||e.target.type==='date'||e.target.type==='file')&&e.target.dataset.a)A[e.target.dataset.a](e.target)});
+document.addEventListener('input',e=>{if(e.target.dataset.a==='q')A.q(e.target)});
+document.addEventListener('submit',e=>{const fm=e.target.closest('[data-f]');if(!fm)return;e.preventDefault();const d=Object.fromEntries(new FormData(fm)),id=fm.dataset.id,n=fm.dataset.f;run(()=>F[n](d,id))});
+try{const c=JSON.parse(sessionStorage.getItem('cgc_cred')||'null');const u=c&&DB.users.find(x=>x.id===c.id);if(u){ME=u;CRED=c}}catch(e){}
+if(!DB.exps)DB.exps=[];render();if(ME)run(render);
+setInterval(async()=>{if(!ME||!ON||document.activeElement.matches('input,select'))return;const b=JSON.stringify(DB);await pull();if(JSON.stringify(DB)!==b)render()},60000);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
