@@ -67,7 +67,7 @@ let DB=JSON.parse(localStorage.getItem(K)||'null')||{users:SEED,members:[],tithe
 const lsave=()=>localStorage.setItem(K,JSON.stringify(DB));
 const save=()=>{DB.dirty=1;lsave()};
 let CRED=null,ME=null,S={v:'home',fy:2027,cur:'LRD',q:''};
-const mgr=()=>['editor','senior','asst'].includes(ME.role),apv=()=>['senior','asst'].includes(ME.role);
+const mgr=()=>['editor','senior','asst'].includes(ME.role),apv=()=>['senior','asst'].includes(ME.role),snr=()=>['editor','senior'].includes(ME.role);
 const fm=(a,c)=>(c==='USD'?'$':'L$')+(+a||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date());
@@ -101,7 +101,7 @@ const V={};
 V.home=()=>{const pend=DB.exps.filter(e=>e.s==='Pending').length,T=(l,v,d)=>'<button class="tile" data-a="go" data-v="'+v+'">'+l+'<small>'+d+'</small></button>';
  return inst()+'<div class="hero"><img src="logo.png" alt=""><div><small>Total Balance on Hand</small><b>'+fm(tot('LRD').bal,'LRD')+'</b><b>'+fm(tot('USD').bal,'USD')+'</b><small>≈ '+fm(tot('LRD').bal+tot('USD').bal*rate(),'LRD')+' (1 USD = L$'+rate()+')</small></div></div><div class="card"><small class="mut">🕒 Live date and time</small><div id="clk" style="font:700 19px Georgia,serif">'+esc(CLK())+'</div><blockquote style="border-left:4px solid var(--g);margin:8px 0 0;padding:2px 12px;font:italic 15px/1.45 Georgia,serif">'+esc(vs()[1])+'<br><b style="font:700 13px system-ui">📖 '+esc(vs()[0])+'</b></blockquote></div><div class="kp">'+kp('Tithes',t=>t.tithe)+kp('Sunday Offerings',t=>t.off)+kp('Sunday School',t=>t.sch)+kp('Contributions',t=>t.con)+kp('Children Ministry',t=>t.kid)+kp('Donations',t=>t.don)+kp('Approved Expenses',t=>t.exp)+kp('Pending Expenses',t=>t.pend)+'</div><div class="tiles">'+
  T('📖 Tithe Book','tithe',DB.members.length+' members')+T('🙏 Offerings','off','Sunday & special')+T('🧒 Sunday School','sch','Offerings')+T('🤝 Contributions','con','Building, projects…')+T('👶 Children Ministry','kid','Funds & offerings')+T('🎁 Donations','don','Donor gifts')+T('👥 Attendance','att','Men, women, youths, children')+T('🧾 Expenses','exp',pend?pend+' awaiting approval':'Request & approve')+
- (mgr()?T('👥 Administrators','users','Accounts & passwords'):'')+T('🔗 Share App Link','share','WhatsApp, Messenger, Email')+T('📊 Reports','rep','Print daily to yearly')+T('⚙️ Settings','set','Edit / delete records')+'</div>'};
+ (mgr()?T('👥 Administrators','users','Accounts & passwords'):'')+T('🔗 Share App Link','share','WhatsApp, Messenger, Email')+T('📢 Message Board','board',DB.msgs&&DB.msgs.length?DB.msgs.length+' reminder(s) posted':'Reminders from the Senior Pastor')+T('📊 Reports','rep','Print daily to yearly')+T('⚙️ Settings','set','Edit / delete records')+'</div>'};
 
 /* TITHE */
 V.tithe=()=>{const q=S.q.toLowerCase(),L=DB.members.filter(m=>m.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
@@ -189,6 +189,13 @@ function intro(){const el=document.createElement('div');el.id='intro';const h=ne
  t1=setInterval(()=>{const c=document.getElementById('ick');if(c)c.textContent=ck()},1000);
  t2=setInterval(()=>{const v=document.getElementById('ivs');if(!v)return;v.style.opacity=0;setTimeout(()=>{i=(i+1)%VERSES.length;v.innerHTML=vh();v.style.opacity=1},400)},9000);
  t3=setTimeout(done,30000);document.getElementById('ien').onclick=done}
+/* MESSAGE BOARD */
+const MSGMG=(t,by)=>'Christ Gospel Church Finance Department - reminder'+(by?' from '+by:'')+':\n\n'+t+'\n\n- Sent via the Finance Department app';
+function msgShareH(t,by,u){const m=encodeURIComponent(MSGMG(t,by)),n=u?digs(u.wa):'';
+ return '<a class="btn s g" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+m+'">WhatsApp</a> <a class="btn s" href="fb-messenger://share/?link='+encodeURIComponent(LK())+'">Messenger</a> <a class="btn s o" href="mailto:'+(u&&u.email?u.email:'')+'?subject='+encodeURIComponent('Finance Department reminder')+'&body='+m+'">Email</a> <a class="btn s o" href="sms:'+n+'?body='+m+'">SMS</a>'}
+V.board=()=>{const L=(DB.msgs||[]).slice().sort((a,b)=>b.t-a.t);
+ return back('Message Board')+(snr()?'<form class="card" data-f="board"><h3>Post a reminder to all administrators</h3><label>Message</label><textarea name="txt" rows="4" required placeholder="e.g. Please remember to record Sunday\'s offering – it has not been entered yet." style="width:100%;padding:10px;border:1.5px solid #CFC6AE;border-radius:10px;min-height:90px"></textarea><p><button class="btn g">📢 Post & Notify All</button></p></form>':'<div class="card"><p class="mut">Only the Editor or Senior Pastor can post a new reminder here. You will see it below, and it is emailed to every administrator automatically.</p></div>')+
+ (L.length?L.map(m=>'<div class="card"><p style="white-space:pre-wrap">'+esc(m.text)+'</p><small class="mut">'+new Date(m.t).toLocaleString()+' · '+esc(m.by)+'</small>'+(snr()&&m.by===ME.name?'<p>'+msgShareH(m.text,m.by)+'</p><p><small class="mut">Or send to one administrator:</small></p>'+DB.users.filter(u=>u.id!==ME.id).map(u=>'<div class="row" style="justify-content:space-between"><small>'+esc(u.name)+'</small><span>'+msgShareH(m.text,m.by,u)+'</span></div>').join(''):'')+'</div>').join(''):'<p class="mut">No reminders posted yet.</p>')};
 /* SHARE */
 const LK=()=>location.href.split('#')[0].replace(/index\.html$/,''),digs=w=>String(w||'').replace(/\D/g,''),
  MG=u=>'Christ Gospel Church - Finance Department app.\nTap this link to open the app, install it, then log in'+(u?' with your username ('+u.user+') and the password you were given':'')+':\n'+LK();
@@ -245,13 +252,14 @@ const F={
   Object.assign(u,{name:f.name.trim(),user:f.user.trim(),email:f.email.trim(),wa:f.wa.trim()});if(f.pw)u.h=await sha(f.pw);if(u.id===ME.id)S.ncred={u:u.user,h:u.h,id:u.id};act('Updated account of '+u.name+(f.pw?' (password changed)':''));toast('Saved');render()},
  async nu(f){if(DB.users.some(x=>x.user.toLowerCase()===f.user.trim().toLowerCase()))return toast('Username already used',1);DB.users.push({id:uid(),role:f.role,name:f.name.trim(),user:f.user.trim(),h:await sha(f.pw),email:f.email.trim(),wa:f.wa.trim()});act('Created '+ROLES[f.role]+' account for '+f.name);toast('Account created');render()},
  async unlock(f){if(await sha(f.p)!==DB.set.pw)return toast('Wrong settings password',1);S.un=1;render()},
- async spw(f){DB.set.pw=await sha(f.p);act('Settings password changed');toast('Changed');render()}};
+ async spw(f){DB.set.pw=await sha(f.p);act('Settings password changed');toast('Changed');render()},
+ board(f){if(!snr())return toast('Only the Editor or Senior Pastor can post here.',1);const t=f.txt.trim();if(!t)return;DB.msgs.push({id:uid(),t:Date.now(),by:ME.name,text:t});act('Reminder posted by the Senior Pastor: '+t);toast('Posted & emailed to all administrators');render()}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;e.preventDefault();if(!A[t.dataset.a])return;['out','ins','noi','cp','cp2'].includes(t.dataset.a)?A[t.dataset.a]():run(()=>A[t.dataset.a](t))});
 document.addEventListener('change',e=>{if((e.target.tagName==='SELECT'||e.target.type==='date'||e.target.type==='file')&&e.target.dataset.a)A[e.target.dataset.a](e.target)});
 document.addEventListener('input',e=>{if(e.target.dataset.a==='q')A.q(e.target)});
 document.addEventListener('submit',e=>{const fm=e.target.closest('[data-f]');if(!fm)return;e.preventDefault();const d=Object.fromEntries(new FormData(fm)),id=fm.dataset.id,n=fm.dataset.f;run(()=>F[n](d,id))});
 try{const c=JSON.parse(sessionStorage.getItem('cgc_cred')||'null');const u=c&&DB.users.find(x=>x.id===c.id);if(u){ME=u;CRED=c}}catch(e){}
-if(!DB.exps)DB.exps=[];render();if(ME)run(render);intro();
+if(!DB.exps)DB.exps=[];if(!DB.msgs)DB.msgs=[];render();if(ME)run(render);intro();
 setInterval(()=>{const c=$('#clk');if(c)c.textContent=CLK()},30000);
 setInterval(async()=>{if(!ME||!ON||document.activeElement.matches('input,select'))return;const b=JSON.stringify(DB);await pull();if(JSON.stringify(DB)!==b)render()},60000);
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=1;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
